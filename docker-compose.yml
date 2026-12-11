@@ -1,0 +1,40 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+      args:
+        # Point this at https://download.pytorch.org/whl/cpu to avoid pulling CUDA wheels.
+        TORCH_INDEX_URL: ""
+    image: exoplanet-classifier-api:latest
+    ports:
+      - "8000:8000"
+    environment:
+      ALLOWED_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+      RATE_LIMIT_PER_MINUTE: "30"
+      MAX_UPLOAD_BYTES: "2097152"
+    volumes:
+      - ./models:/app/models:ro
+      - ./data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        # Baked into the browser bundle, so it must be reachable from the user's machine.
+        NEXT_PUBLIC_API_URL: "http://localhost:8000"
+    image: exoplanet-classifier-web:latest
+    ports:
+      - "3000:3000"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

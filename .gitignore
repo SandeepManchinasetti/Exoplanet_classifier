@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Data & artifacts (generated locally)
+data/
+models/
+results/*.png
+results/*.json
+!results/.gitkeep
+!results/metrics.md
+!results/pr_curves.png
+!results/confusion_matrices.png
+!results/shap_summary.png
+!results/shap_feature_importance.png
+*.fits
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Local logs and caches
+data/.logs/
+data/.cache/
+
+# Lightkurve / astropy caches
+.lightkurve-cache/
+.astropy/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Next.js / Node
+web/node_modules/
+web/.next/
+web/.npm-cache/
+web/out/
+web/.env*.local
+npm-debug.log*
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
