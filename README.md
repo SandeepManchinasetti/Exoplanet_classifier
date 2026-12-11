@@ -372,4 +372,3 @@ Code released under the MIT License. Data courtesy of the
 under contract with NASA) and the Kepler mission via
 [MAST](https://mast.stsci.edu/). Light curves are retrieved with
 [lightkurve](https://lightkurve.github.io/).
-# Exoplanet_classifier
